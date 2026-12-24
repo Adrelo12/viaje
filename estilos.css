@@ -1,0 +1,87 @@
+/* General */
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  --fondo: #ffd23f;
+  --tinta: #14213d;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--tinta);
+  font: 17px/1.5 "Barlow", Arial, sans-serif;
+  transition: background 0.4s;
+}
+body.amsterdam { --fondo: #ff8a3c; }
+body.londres { --fondo: #ffb3b0; }
+body.budapest { --fondo: #6fd0c0; }
+body.otro { --fondo: #9fd3ff; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 48px; }
+h1 { font: 700 46px/1.05 "Barlow Condensed", Arial, sans-serif; overflow-wrap: anywhere; outline: none; }
+.intro { margin: 8px 0 24px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 4px solid var(--tinta); outline-offset: 3px; }
+
+/* Destinos */
+.lista-destinos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.destino { padding: 0; border: 0; border-radius: 18px; overflow: hidden; color: #14213d; background: #fff; text-align: left; transition: transform 0.2s; }
+.destino:hover { transform: translateY(-4px); }
+.destino svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.destino span { display: block; padding: 12px 16px 14px; font: 700 28px/1.1 "Barlow Condensed", Arial, sans-serif; }
+.destino.amsterdam svg { background: #ffb067; }
+.destino.londres svg { background: #ff8f8c; }
+.destino.budapest svg { background: #4fb8a8; }
+.destino.otro svg { background: #14213d; }
+.destino[aria-pressed="true"] { box-shadow: 0 0 0 5px #14213d; }
+
+/* Otro destino */
+#form-otro { margin-top: 24px; padding: 20px; border-radius: 18px; background: #fff; }
+#form-otro label { font-weight: 600; }
+.fila-otro { display: flex; gap: 12px; margin-top: 8px; }
+.fila-otro input { flex: 1; height: 52px; padding: 0 14px; border: 2px solid #14213d; border-radius: 12px; background: #fff; }
+
+/* Botones */
+.boton { min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: #14213d; color: #fff; font-weight: 600; }
+.boton:disabled { opacity: 0.45; cursor: not-allowed; }
+.boton.ancho { width: 100%; }
+.volver { min-height: 44px; padding: 0; margin-bottom: 8px; border: 0; background: none; font-weight: 600; text-decoration: underline; }
+
+/* Calendario */
+#paso-fechas, #paso-final { max-width: 520px; margin: 0 auto; }
+.calendario { padding: 16px; border-radius: 18px; background: #fff; }
+.cabecera-mes { display: flex; align-items: center; justify-content: space-between; }
+.cabecera-mes h2 { font: 700 26px/1 "Barlow Condensed", Arial, sans-serif; }
+.cabecera-mes button { width: 48px; height: 48px; border: 0; border-radius: 12px; background: #eef1f6; font-size: 28px; line-height: 1; }
+.cabecera-mes button:disabled { opacity: 0.3; cursor: default; }
+.semana, .dias { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+.semana { margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
+.dias { row-gap: 4px; }
+.dias button { height: 46px; padding: 0; border: 0; border-radius: 10px; background: none; font-weight: 500; }
+.dias button:hover:enabled { background: #eef1f6; }
+.dias button:disabled { color: #8b93a3; font-weight: 400; cursor: default; }
+.dias button.elegido { border-radius: 0; }
+.dias button.elegido, .dias button.elegido:hover { background: #14213d; color: #fff; }
+.dias button.elegido.primero { border-radius: 10px 0 0 10px; }
+.dias button.elegido.ultimo { border-radius: 0 10px 10px 0; }
+.dias button.elegido.primero.ultimo { border-radius: 10px; }
+.resumen { min-height: 26px; margin: 16px 0 4px; font-weight: 600; }
+.aviso { min-height: 26px; margin-bottom: 8px; color: #8c0f1f; font-weight: 600; }
+#paso-fechas .aviso { color: #14213d; }
+
+/* Billete */
+.billete { margin-bottom: 24px; border-radius: 18px; background: #fff; }
+.billete-destino { padding: 20px 24px; border-radius: 18px 18px 0 0; background: #14213d; color: #fff; }
+.billete-destino small { display: block; font-size: 15px; }
+.billete-destino strong { font: 700 44px/1.05 "Barlow Condensed", Arial, sans-serif; overflow-wrap: anywhere; }
+.billete dl { padding: 20px 24px; border-top: 3px dashed var(--fondo); }
+.billete dl div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.billete dd { font-weight: 600; text-align: right; }
+
+/* Móvil */
+@media (max-width: 520px) {
+  h1 { font-size: 38px; }
+  .lista-destinos { gap: 12px; }
+  .destino span { padding: 10px 12px 12px; font-size: 23px; }
+  .fila-otro { flex-direction: column; }
+  .fila-otro input { flex: none; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
