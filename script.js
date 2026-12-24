@@ -26,29 +26,31 @@ const aFecha = (t) => { const [a, m, d] = t.split("-").map(Number); return new D
 // Cambiar de paso
 function mostrarPaso(id) {
   ["paso-destino", "paso-fechas", "paso-final"].forEach((p) => { $(p).hidden = p !== id; });
-  document.body.className = id === "paso-destino" ? "" : tema;
-  window.scrollTo(0, 0);
-  $(id).querySelector("h1").focus();
+  const enDestino = id === "paso-destino";
+  document.body.classList.toggle("noche-cielo", !enDestino && tema === "budapest");
+  if (enDestino) {
+    irACiudad(tema || "amsterdam", false);
+    alDeslizar();
+  } else {
+    colorCielo = CIELOS[tema] || CIELOS.otro;
+    scrollTo({ top: 0, behavior: "instant" });
+    $(id).querySelector("h1").focus({ preventScroll: true });
+  }
 }
 
 function irAFechas(nombre, clase) {
   destino = nombre;
   tema = clase;
-  $("nombre-destino").textContent = nombre;
-  pintarCalendario();
-  mostrarPaso("paso-fechas");
+  atravesarNubes(() => {
+    $("nombre-destino").textContent = nombre;
+    pintarCalendario();
+    mostrarPaso("paso-fechas");
+  });
 }
 
 // Paso 1: destino
-const botones = document.querySelectorAll(".destino");
-botones.forEach((boton) => {
-  boton.addEventListener("click", () => {
-    const esOtro = boton.classList.contains("otro");
-    botones.forEach((b) => b.setAttribute("aria-pressed", String(b === boton)));
-    $("form-otro").hidden = !esOtro;
-    if (esOtro) $("otro-destino").focus();
-    else irAFechas(boton.dataset.destino, boton.classList[1]);
-  });
+document.querySelectorAll("[data-destino]").forEach((boton) => {
+  boton.addEventListener("click", () => irAFechas(boton.dataset.destino, boton.closest("article").id));
 });
 
 $("form-otro").addEventListener("submit", (e) => {
@@ -56,7 +58,10 @@ $("form-otro").addEventListener("submit", (e) => {
   const texto = $("otro-destino").value.trim();
   const valido = texto.length >= 2;
   $("aviso-otro").textContent = valido ? "" : "Escribe un destino para continuar.";
-  if (valido) irAFechas(texto, "otro");
+  if (valido) {
+    $("otro-destino").blur();
+    irAFechas(texto, "otro");
+  }
 });
 
 // Paso 2: calendario
@@ -115,7 +120,7 @@ function moverMes(n) {
 }
 $("mes-anterior").addEventListener("click", () => moverMes(-1));
 $("mes-siguiente").addEventListener("click", () => moverMes(1));
-$("volver-destino").addEventListener("click", () => mostrarPaso("paso-destino"));
+$("volver-destino").addEventListener("click", () => atravesarNubes(() => mostrarPaso("paso-destino")));
 
 // Guardar
 $("confirmar").addEventListener("click", async () => {
@@ -132,7 +137,7 @@ $("confirmar").addEventListener("click", async () => {
     });
     if (!respuesta.ok) throw new Error();
     try { localStorage.setItem("viaje", JSON.stringify({ ...viaje, tema: tema })); } catch (e) { /* sin almacenamiento */ }
-    mostrarBillete(viaje);
+    atravesarNubes(() => mostrarBillete(viaje));
   } catch (e) {
     $("aviso-fechas").textContent = "No se ha podido guardar. Revisa tu conexión y vuelve a intentarlo.";
   }
@@ -148,15 +153,20 @@ function mostrarBillete(viaje) {
   $("billete-ida").textContent = fechaLarga(a);
   $("billete-vuelta").textContent = fechaLarga(b);
   $("billete-dias").textContent = textoDias(contarDias(a, b));
+  // Código de barras decorativo
+  $("codigo").replaceChildren();
+  for (let i = 0; i < 61; i++) {
+    const barra = document.createElement("i");
+    barra.style.flexGrow = 1 + ((i * 7 + viaje.destino.length * i) % 4);
+    $("codigo").append(barra);
+  }
   mostrarPaso("paso-final");
 }
 
 $("cambiar").addEventListener("click", () => {
   ida = null;
   vuelta = null;
-  $("form-otro").hidden = true;
-  botones.forEach((b) => b.setAttribute("aria-pressed", "false"));
-  mostrarPaso("paso-destino");
+  atravesarNubes(() => mostrarPaso("paso-destino"));
 });
 
 // Si ya eligió antes en este móvil, se le enseña su billete

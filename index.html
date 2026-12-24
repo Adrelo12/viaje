@@ -7,87 +7,95 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://btwqjpnielcacnnecahu.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <title>Elige tu viaje</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=2">
 </head>
 <body>
-  <main>
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <canvas id="nubes" aria-hidden="true"></canvas>
 
-    <!-- Paso 1: destino -->
+  <main>
+    <!-- Paso 1: vuelo y destinos -->
     <section id="paso-destino">
-      <h1 tabindex="-1">¿A dónde quieres ir?</h1>
-      <p class="intro">Elige un destino. Después escogerás las fechas.</p>
-      <div class="lista-destinos">
-        <button type="button" class="destino amsterdam" data-destino="Ámsterdam">
-          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <path fill="#8f2f1c" d="M20 150V62h12V50h12V38h20v12h12v12h12v88z"/>
-            <path fill="#fff3e0" d="M88 150V70q0-10 14-14 4-22 22-22t22 22q14 4 14 14v80z"/>
-            <path fill="#2b3a55" d="M160 150V66l32-34 32 34v84z"/>
-            <path fill="#c4502d" d="M224 150V58h12V46h14V34h20v12h14v12h12v92z"/>
-            <path fill="#ffd98a" d="M34 72h14v20H34zM60 72h14v20H60zM34 104h14v20H34zM60 104h14v20H60zM174 74h14v20h-14zM196 74h14v20h-14zM174 106h14v20h-14zM196 106h14v20h-14zM238 70h16v20h-16zM266 70h16v20h-16zM238 102h16v20h-16zM266 102h16v20h-16z"/>
-            <path fill="#2b3a55" d="M102 76h16v20h-16zM130 76h16v20h-16zM102 108h16v20h-16zM130 108h16v20h-16z"/>
-            <path fill="#1f6f8b" d="M0 150h320v30H0z"/>
-            <path stroke="#8fd0dd" stroke-width="3" d="M30 162h60M130 170h70M230 161h50"/>
-          </svg>
-          <span>Ámsterdam</span>
-        </button>
-        <button type="button" class="destino londres" data-destino="Londres">
-          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <path fill="#7a1220" d="M0 150v-34h20v-12h16v12h44v-20h12v20h30v34zM198 150v-40h22V96h14v14h40v-8h14v8h32v40z"/>
-            <path fill="#f3dfb4" d="M138 180V62h44v118z"/>
-            <path fill="#d2b67c" d="M168 62h14v118h-14z"/>
-            <path fill="#2f4a48" d="M134 40h52v8h-52zM140 40l20-34 20 34z"/>
-            <path fill="#f3dfb4" d="M134 48h52v42h-52z"/>
-            <circle cx="160" cy="69" r="17" fill="#fff" stroke="#2f4a48" stroke-width="3"/>
-            <path stroke="#2f4a48" stroke-width="3" stroke-linecap="round" fill="none" d="M160 58v11l8 5"/>
-            <path stroke="#a88a50" stroke-width="3" d="M149 98v52M160 98v52M171 98v52"/>
-            <path fill="#4a0b14" d="M0 150h320v30H0z"/>
-            <path fill="#fff" d="M212 118h84v42h-84z"/>
-            <path fill="#e5202e" d="M210 114h88v48h-88z"/>
-            <path fill="#ffe9e0" d="M216 120h14v13h-14zM234 120h14v13h-14zM252 120h14v13h-14zM270 120h22v13h-22zM216 141h14v11h-14zM234 141h14v11h-14zM252 141h14v11h-14z"/>
-            <path fill="#1a1a1a" d="M222 162a9 9 0 0 1 18 0 9 9 0 0 1-18 0zM268 162a9 9 0 0 1 18 0 9 9 0 0 1-18 0z"/>
-          </svg>
-          <span>Londres</span>
-        </button>
-        <button type="button" class="destino budapest" data-destino="Budapest">
-          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <path fill="#fff1d0" d="M24 150V104h272v46z"/>
-            <path fill="#e2c78e" d="M24 104h272v8H24z"/>
-            <path fill="#fff1d0" d="M126 104V84h68v20zM40 104V70h14v34zM88 104V66h14v38zM218 104V66h14v38zM266 104V70h14v34z"/>
-            <path fill="#b3452e" d="M128 84q0-38 32-42 32 4 32 42zM40 70l7-26 7 26zM88 66l7-34 7 34zM218 66l7-34 7 34zM266 70l7-26 7 26z"/>
-            <path fill="#8d321f" d="M160 42q32 4 32 42h-18q0-32-14-42z"/>
-            <path stroke="#b3452e" stroke-width="4" d="M160 44V14"/>
-            <path fill="#0d4d4a" d="M36 150v-20a6 6 0 0 1 12 0v20zM62 150v-20a6 6 0 0 1 12 0v20zM88 150v-20a6 6 0 0 1 12 0v20zM114 150v-20a6 6 0 0 1 12 0v20zM154 150v-24a6 6 0 0 1 12 0v24zM194 150v-20a6 6 0 0 1 12 0v20zM220 150v-20a6 6 0 0 1 12 0v20zM246 150v-20a6 6 0 0 1 12 0v20zM272 150v-20a6 6 0 0 1 12 0v20z"/>
-            <path fill="#0a3f55" d="M0 150h320v30H0z"/>
-            <path stroke="#f0c869" stroke-width="3" d="M40 161h50M135 169h50M230 161h50"/>
-          </svg>
-          <span>Budapest</span>
-        </button>
-        <button type="button" class="destino otro" data-destino="">
-          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-            <circle cx="160" cy="108" r="66" fill="#3f8fd0"/>
-            <path fill="#ffe08a" d="M112 64q22-20 46-20 8 14-8 24t-10 26-26 16-18-14 16-32zM168 100q20-10 40 2 12 10 4 28-12 26-34 38-14-6-12-24t-8-26 10-18z"/>
-            <path fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" d="M30 128Q150-20 282 52"/>
-            <path fill="#fff" d="M300 60l-34 4-8 14-7-1 2-14-14-5 1-7 16-1 5-16 7-1 3 16 24 1q9 4 5 10z"/>
-          </svg>
-          <span>Otro destino</span>
-        </button>
-      </div>
-      <form id="form-otro" hidden>
-        <label for="otro-destino">¿Qué destino te apetece?</label>
-        <div class="fila-otro">
-          <input id="otro-destino" type="text" maxlength="60" autocomplete="off" placeholder="Ciudad o país">
-          <button type="submit" class="boton">Elegir fechas</button>
+      <nav id="menu" aria-label="Destinos">
+        <button type="button" data-ir="amsterdam">Ámsterdam</button>
+        <button type="button" data-ir="londres">Londres</button>
+        <button type="button" data-ir="budapest">Budapest</button>
+        <button type="button" data-ir="otro">Otro</button>
+      </nav>
+
+      <div class="despegue" id="despegue">
+        <div class="cabina">
+          <div class="pared" id="pared">
+            <svg class="ala" viewBox="0 0 300 120" aria-hidden="true">
+              <path fill="#c9d3de" d="M0 120V84L236 30l22-28 10 2-10 34 6 6L90 120z"/>
+              <path fill="#8d9bad" d="M0 120v-14L262 42l2 2L90 120z"/>
+              <path fill="#e8452c" d="M236 30l22-28 10 2-10 34z"/>
+            </svg>
+            <div class="persiana" id="persiana"></div>
+            <div class="marco"></div>
+          </div>
+          <div class="cabina-texto" id="cabina-texto">
+            <h1 tabindex="-1">¿A dónde quieres ir?</h1>
+            <button type="button" id="despegar">Desliza para despegar</button>
+          </div>
         </div>
-        <p class="aviso" id="aviso-otro" role="alert"></p>
-      </form>
+      </div>
+
+      <article class="ciudad" id="amsterdam">
+        <div class="vista">
+          <div class="arte" data-arte="amsterdam"></div>
+          <div class="ciudad-texto">
+            <h2>Ámsterdam</h2>
+            <p>Canales, bicis y casas torcidas.</p>
+            <button type="button" class="boton" data-destino="Ámsterdam">Elegir Ámsterdam</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ciudad" id="londres">
+        <div class="vista">
+          <div class="arte" data-arte="londres"></div>
+          <div class="ciudad-texto">
+            <h2>Londres</h2>
+            <p>El Big Ben, el Támesis y autobuses rojos.</p>
+            <button type="button" class="boton" data-destino="Londres">Elegir Londres</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ciudad noche" id="budapest">
+        <div class="vista">
+          <div class="arte" data-arte="budapest"></div>
+          <div class="ciudad-texto">
+            <h2>Budapest</h2>
+            <p>Baños termales y el Danubio de noche.</p>
+            <button type="button" class="boton" data-destino="Budapest">Elegir Budapest</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ciudad" id="otro">
+        <div class="vista">
+          <div class="arte" data-arte="otro"></div>
+          <div class="ciudad-texto">
+            <h2>¿Otro sitio?</h2>
+            <form id="form-otro">
+              <label for="otro-destino">Escribe el destino que quieras.</label>
+              <input id="otro-destino" type="text" maxlength="60" autocomplete="off" placeholder="Ciudad o país">
+              <button type="submit" class="boton">Elegir este destino</button>
+              <p class="aviso" id="aviso-otro" role="alert"></p>
+            </form>
+          </div>
+        </div>
+      </article>
     </section>
 
     <!-- Paso 2: fechas -->
     <section id="paso-fechas" hidden>
       <button type="button" class="volver" id="volver-destino">Cambiar destino</button>
-      <h1 tabindex="-1">¿Cuándo vas a <span id="nombre-destino"></span>?</h1>
+      <h1 tabindex="-1">Volamos a <span id="nombre-destino"></span></h1>
       <p class="intro">Toca el día de ida y luego el de vuelta. Máximo 4 días seguidos.</p>
-      <div class="calendario">
+      <div class="pantalla">
         <div class="cabecera-mes">
           <button type="button" id="mes-anterior" aria-label="Mes anterior">‹</button>
           <h2 id="titulo-mes" aria-live="polite"></h2>
@@ -95,28 +103,34 @@
         </div>
         <div class="semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
         <div class="dias" id="dias"></div>
+        <p class="resumen" id="resumen" role="status"></p>
+        <p class="aviso" id="aviso-fechas" role="alert"></p>
+        <button type="button" class="boton ancho" id="confirmar" disabled>Confirmar viaje</button>
       </div>
-      <p class="resumen" id="resumen" role="status"></p>
-      <p class="aviso" id="aviso-fechas" role="alert"></p>
-      <button type="button" class="boton ancho" id="confirmar" disabled>Confirmar viaje</button>
     </section>
 
-    <!-- Paso 3: billete -->
+    <!-- Paso 3: tarjeta de embarque -->
     <section id="paso-final" hidden>
       <h1 tabindex="-1">¡Viaje elegido!</h1>
-      <p class="intro">Tu elección ya está guardada.</p>
-      <div class="billete">
-        <div class="billete-destino"><small>Destino</small><strong id="billete-destino"></strong></div>
-        <dl>
-          <div><dt>Ida</dt><dd id="billete-ida"></dd></div>
-          <div><dt>Vuelta</dt><dd id="billete-vuelta"></dd></div>
-          <div><dt>Duración</dt><dd id="billete-dias"></dd></div>
-        </dl>
+      <p class="intro">Ya está guardado. Ahora toca comprar los billetes.</p>
+      <div class="ranura"></div>
+      <div class="impresora">
+        <div class="billete">
+          <div class="billete-destino"><small>Destino</small><strong id="billete-destino"></strong></div>
+          <dl>
+            <div><dt>Ida</dt><dd id="billete-ida"></dd></div>
+            <div><dt>Vuelta</dt><dd id="billete-vuelta"></dd></div>
+            <div><dt>Duración</dt><dd id="billete-dias"></dd></div>
+          </dl>
+          <div class="codigo" id="codigo" aria-hidden="true"></div>
+        </div>
       </div>
       <button type="button" class="boton" id="cambiar">Cambiar mi elección</button>
     </section>
-
   </main>
-  <script src="script.js"></script>
+
+  <script src="ciudades.js?v=2"></script>
+  <script src="cielo.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
